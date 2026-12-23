@@ -122,7 +122,14 @@ function danificar(nome) {
   const p = rolar(ficha.dados[nome] || 4);
   const a = rolar(faces(pericia.attr));
   const bonus = Number(ficha.bonusDano) || 0;
-  mostrar(`Dano (${nome}): perícia [${p}], atributo [${a}]. RA ${Math.max(p, a)} + ${p / 2} + ${a / 2}${bonus ? ` + ${bonus}` : ""} = ${Math.floor(Math.max(p, a) + p / 2 + a / 2) + bonus}`);
+  const metadeP = p / 2;
+  const metadeA = a / 2;
+  const danoP = metadeP === 0.5 ? 1 : Math.floor(metadeP);
+  const danoA = metadeA === 0.5 ? 1 : Math.floor(metadeA);
+  const ra = Math.max(p, a);
+  const total = ra + danoP + danoA + bonus;
+
+  mostrar(`Dano (${nome}): perícia [${p}], atributo [${a}]. RA ${ra} + ${danoP} + ${danoA}${bonus ? ` + ${bonus}` : ""} = ${total}`);
 }
 function cartaoHabilidade([nome, custo, recurso, desc], rotulo, botoes) {
   return `<article class="cartao"><h4>${texto(nome)}${custo ? ` (${texto(custo)} ${recurso === "pv" ? "PV" : "PD"})` : ""}</h4><small>${texto(rotulo)}</small><p>${texto(desc)}</p>${botoes}</article>`;

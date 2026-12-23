@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  padding: 16px;
+  background: #141312;
+  color: #2a2420;
+  font: 16px/1.5 "Courier Prime", "Courier New", monospace;
+}
+header, nav, main {
+  max-width: 920px;
+  margin: 0 auto;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  color: #c9bfa8;
+  padding-bottom: 16px;
+}
+h1, h2, h3 {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-weight: 400;
+  line-height: 1.2;
+}
+h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: 3px;
+}
+header p {
+  margin: 0;
+  color: #8a827a;
+}
+#status {
+  font-size: 0.8rem;
+  color: #8a827a;
+}
+h2 {
+  margin-top: 0;
+  color: #7a2a24;
+  border-bottom: 3px double #7a2a24;
+}
+h3 {
+  border-bottom: 1px dashed #6e6257;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+nav button {
+  background: #4a4541;
+  color: #d8cfba;
+  border-bottom: 0;
+}
+nav button.ativa {
+  background: #d3c7a9;
+  color: #7a2a24;
+}
+main {
+  background: #d3c7a9;
+  border: 1px solid #8c7d62;
+  padding: 24px;
+  box-shadow: inset 0 0 80px #a8977380, 0 8px 24px #000000;
+}
+button, .botao, input, select, textarea {
+  font: inherit;
+  color: #2a2420;
+  border: 1px solid #6e6257;
+  border-radius: 1px;
+  padding: 6px 10px;
+}
+button, .botao {
+  display: inline-block;
+  background: #bfb193;
+  cursor: pointer;
+}
+button:hover, .botao:hover {
+  background: #7a2a24;
+  color: #e8e0cc;
+}
+input, select, textarea {
+  width: 100%;
+  background: #e3dac2;
+}
+textarea {
+  resize: vertical;
+}
+:focus-visible, .botao:focus-within {
+  outline: 2px solid #7a2a24;
+}
+.botao input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.perigo {
+  border-color: #7a2a24;
+  color: #7a2a24;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+}
+.recursos, .linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.linha label {
+  margin: 0;
+}
+.recurso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #6e6257;
+  padding: 6px 12px;
+}
+.recurso span {
+  min-width: 70px;
+  text-align: center;
+  font-size: 1.2rem;
+}
+#impeto button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e3dac2;
+}
+#impeto button.cheio {
+  background: #7a2a24;
+}
+#resultado {
+  display: block;
+  position: sticky;
+  top: 8px;
+  z-index: 1;
+  background: #241f1c;
+  color: #e3dac2;
+  border-left: 6px solid #7a2a24;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.identidade {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+}
+.retrato {
+  text-align: center;
+}
+.foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  background: #b5a688;
+  border: 8px solid #e8e0cc;
+  box-shadow: 2px 3px 8px #5c5142;
+  margin-bottom: 12px;
+  transform: rotate(-1deg);
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.35);
+}
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 12px;
+  align-content: start;
+}
+.largo, .campos > button {
+  grid-column: 1 / -1;
+}
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.cartao {
+  background: #ddd2b7;
+  border: 1px solid #8c7d62;
+  padding: 12px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.grade .cartao {
+  margin: 0;
+}
+.cartao h4 {
+  margin: 0 0 6px;
+  color: #7a2a24;
+}
+.cartao p {
+  margin: 0 0 8px;
+  white-space: pre-line;
+}
+.cartao img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+.pericia {
+  display: grid;
+  grid-template-columns: 1fr 90px auto;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px dotted #6e6257;
+  padding: 6px 0;
+}
+a {
+  color: #7a2a24;
+}
+dialog {
+  background: #d3c7a9;
+  border: 3px double #7a2a24;
+  max-width: 360px;
+}
+dialog::backdrop {
+  background: #000000cc;
+}
+@media (max-width: 640px) {
+  body {
+    padding: 8px;
+  }
+  main {
+    padding: 14px;
+  }
+  .identidade, .campos {
+    grid-template-columns: 1fr;
+  }
+  .retrato {
+    width: 220px;
+    margin: 0 auto;
+  }
+  .pericia {
+    grid-template-columns: 1fr 90px;
+  }
+  .pericia div {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha Contos da Meia Noite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Ficha</h1>
+      <p>Contos da Meia Noite</p>
+    </div>
+    <span id="status">Carregando...</span>
+  </header>
+  <nav>
+    <button data-aba="personagem" class="ativa">Personagem</button>
+    <button data-aba="atributos">Atributos</button>
+    <button data-aba="pericias">Perícias</button>
+    <button data-aba="habilidades">Habilidades</button>
+    <button data-aba="inventario">Inventário</button>
+    <button data-aba="arquivos">Arquivos</button>
+    <button data-aba="codigo">Importar/Exportar</button>
+  </nav>
+  <main>
+    <div class="recursos">
+      <div class="recurso">
+        <strong>PV</strong>
+        <button data-recurso="pv" data-valor="-1" aria-label="Perder PV">−</button>
+        <span id="pv"></span>
+        <button data-recurso="pv" data-valor="1" aria-label="Recuperar PV">+</button>
+      </div>
+      <div class="recurso">
+        <strong>PD</strong>
+        <button data-recurso="pd" data-valor="-1" aria-label="Gastar PD">−</button>
+        <span id="pd"></span>
+        <button data-recurso="pd" data-valor="1" aria-label="Recuperar PD">+</button>
+      </div>
+      <div class="recurso" id="impeto" hidden>
+        <strong>Ímpeto</strong>
+        <button data-impeto="1" aria-label="Espaço 1"></button>
+        <button data-impeto="2" aria-label="Espaço 2"></button>
+        <button data-impeto="3" aria-label="Espaço 3"></button>
+      </div>
+    </div>
+    <output id="resultado" hidden></output>
+    <section id="personagem">
+      <h2>Personagem</h2>
+      <div class="identidade">
+        <div class="retrato">
+          <div class="foto">
+            <img id="foto" alt="Retrato do personagem" hidden>
+            <span id="semFoto">Sem fotografia</span>
+          </div>
+          <label class="botao" id="addFoto">Adicionar imagem<input type="file" id="arquivoFoto" accept="image/*"></label>
+          <div id="acoesFoto" hidden>
+            <label class="botao" for="arquivoFoto">Trocar</label>
+            <button id="removerFoto">Remover</button>
+          </div>
+        </div>
+        <div class="campos">
+          <label>Nome<input data-campo="nome"></label>
+          <label>Idade<input data-campo="idade"></label>
+          <label>Altura<input data-campo="altura"></label>
+          <label>Maior medo<input data-campo="medo"></label>
+          <label>Perfil
+            <select data-campo="perfil">
+              <option value="">Escolha</option>
+              <option value="vigilante">Vigilante</option>
+              <option value="analista">Analista</option>
+              <option value="executor">Executor</option>
+            </select>
+          </label>
+          <label>Vocação<input data-campo="vocacao"></label>
+          <label>Nível<input type="number" min="1" max="30" data-campo="nivel"></label>
+          <label>Ajuste de PV máximo<input type="number" data-campo="pvAjuste"></label>
+          <label>Ajuste de PD máximo<input type="number" data-campo="pdAjuste"></label>
+        </div>
+      </div>
+      <label>Aparência<textarea data-campo="aparencia" rows="5"></textarea></label>
+    </section>
+    <section id="atributos" hidden>
+      <h2>Atributos</h2>
+      <p>Um atributo é D8 e os outros dois são D6.</p>
+      <label>Atributo em D8
+        <select id="maior">
+          <option value="">Nenhum</option>
+          <option value="fisico">Físico</option>
+          <option value="mente">Mente</option>
+          <option value="emocao">Emoção</option>
+        </select>
+      </label>
+      <div id="listaAtributos" class="grade"></div>
+      <h3>Rolagem livre</h3>
+      <div id="dados" class="linha"></div>
+    </section>
+    <section id="pericias" hidden>
+      <h2>Perícias</h2>
+      <p id="pontos"></p>
+      <div class="linha">
+        <label>Dado bônus
+          <select id="dadoBonus">
+            <option value="0">Nenhum</option>
+            <option value="4">+1d4</option>
+            <option value="6">+1d6</option>
+            <option value="8">+1d8</option>
+            <option value="10">+1d10</option>
+          </select>
+        </label>
+        <label>Modificador do teste<input type="number" id="modificador" value="0"></label>
+        <label>Bônus de dano<input type="number" data-campo="bonusDano"></label>
+      </div>
+      <div id="listaPericias"></div>
+      <form id="novaPericia" class="linha">
+        <label>Nova perícia<input name="nome" required></label>
+        <label>Atributo
+          <select name="attr">
+            <option value="fisico">Físico</option>
+            <option value="mente">Mente</option>
+            <option value="emocao">Emoção</option>
+          </select>
+        </label>
+        <button>Cadastrar</button>
+      </form>
+    </section>
+    <section id="habilidades" hidden>
+      <h2>Habilidades</h2>
+      <p id="contagem"></p>
+      <h3>Na ficha</h3>
+      <div id="minhas"></div>
+      <h3>Catálogo</h3>
+      <label>Mostrar perfil
+        <select id="filtro">
+          <option value="vigilante">Vigilante</option>
+          <option value="analista">Analista</option>
+          <option value="executor">Executor</option>
+        </select>
+      </label>
+      <div id="catalogo"></div>
+      <h3>Cadastrar habilidade</h3>
+      <form id="novaHabilidade" class="campos">
+        <label>Nome<input name="nome" required></label>
+        <label>Origem
+          <select name="origem">
+            <option>Vocação</option>
+            <option>Outra</option>
+          </select>
+        </label>
+        <label>Custo<input name="custo" type="number" min="0" value="0"></label>
+        <label>Recurso
+          <select name="recurso">
+            <option value="pd">PD</option>
+            <option value="pv">PV</option>
+          </select>
+        </label>
+        <label class="largo">Descrição<textarea name="desc" rows="3"></textarea></label>
+        <button>Cadastrar</button>
+      </form>
+    </section>
+    <section id="inventario" hidden>
+      <h2>Inventário</h2>
+      <form id="novoItem" class="campos">
+        <label>Item<input name="nome" required></label>
+        <label>Quantidade<input name="qtd" type="number" min="1" value="1"></label>
+        <label class="largo">Descrição<textarea name="desc" rows="2"></textarea></label>
+        <label class="largo">Imagem<input name="imagem" type="file" accept="image/*"></label>
+        <button>Guardar item</button>
+      </form>
+      <div id="listaItens" class="grade"></div>
+    </section>
+    <section id="arquivos" hidden>
+      <h2>Arquivos</h2>
+      <p>Até 5 MB por anexo.</p>
+      <label class="botao">Anexar arquivos<input type="file" id="anexos" multiple></label>
+      <div id="listaArquivos"></div>
+    </section>
+    <section id="codigo" hidden>
+      <h2>Importar/Exportar</h2>
+      <p>O código leva a ficha inteira, incluindo imagens e anexos. Com muitos arquivos ele fica grande, então prefira baixar em .txt.</p>
+      <div class="linha">
+        <button id="gerar">Gerar código</button>
+        <button id="copiar">Copiar</button>
+        <button id="baixar">Baixar .txt</button>
+      </div>
+      <textarea id="saida" rows="6" readonly aria-label="Código gerado"></textarea>
+      <h3>Importar</h3>
+      <textarea id="entrada" rows="6" placeholder="Cole o código aqui" aria-label="Código para importar"></textarea>
+      <div class="linha">
+        <button id="importar">Importar código</button>
+        <label class="botao">Abrir .txt<input type="file" id="arquivoCodigo" accept=".txt,text/plain"></label>
+        <button id="limpar" class="perigo">Nova ficha</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="confirmacao">
+    <p id="pergunta"></p>
+    <form method="dialog" class="linha">
+      <button value="nao">Cancelar</button>
+      <button value="sim" class="perigo">Substituir</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

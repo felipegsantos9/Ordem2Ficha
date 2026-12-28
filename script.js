@@ -6,11 +6,11 @@ const ATRIBUTOS = {
 };
 
 const PERICIAS = [
-  ["Acrobacia", "fisico"], ["Adestramento", "emocao"], ["Atualidades", "mente"], ["Atletismo", "fisico"],
+  ["Acrobacia", "fisico"], ["Adestramento", "emocao"], ["Atualidades", "mente"], ["Atletismo", "fisico"], ["bruxaria", "mente"], ["Condução", "fisico"],
   ["Crime", "fisico"], ["Disciplina", "emocao"], ["Enganação", "emocao"], ["Furtividade", "fisico"],
   ["Intimidação", "emocao"], ["Intuição", "emocao"], ["Investigação", "mente"], ["Luta", "fisico"],
-  ["Medicina", "mente"], ["Metarlugia", "mente"],["Tecnologia", "mente"], ["Percepção", "mente"], ["Persuasão", "emocao"],
-  ["Pontaria", "fisico"], ["Sobrevivência", "mente"], ["Vigor", "fisico"]
+  ["Medicina", "mente"], ["Metarlugia", "mente"],  ["Percepção", "mente"], ["Persuasão", "emocao"],
+  ["Pontaria", "fisico"], ["Reflexos", "fisico"],  ["Sobrevivência", "mente"], ["Tecnologia", "mente"], ["Vigor", "fisico"]
 ];
 
 const PERFIS = {
@@ -350,15 +350,15 @@ function desenhar() {
   $("#atributosDisponiveis").textContent =
     `Melhorias utilizadas: ${usadas}/${disponiveis}`;
 
-$("#listaAtributos").innerHTML = Object.entries(ATRIBUTOS)
-  .map(([id, nome]) => `
+  $("#listaAtributos").innerHTML = Object.entries(ATRIBUTOS)
+    .map(([id, nome]) => `
     <article class="cartao">
       <h4>${nome}: D${faces(id)}</h4>
       <button data-dado="${faces(id)}">Rolar</button>
       <button data-melhorar="${id}" ${usadas >= disponiveis || faces(id) >= 12 ? "disabled" : ""}>+</button>
     </article>
   `)
-  .join("");
+    .join("");
 
   const pericias = todasPericias();
 

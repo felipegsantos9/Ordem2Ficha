@@ -9,7 +9,7 @@ const PERICIAS = [
   ["Acrobacia", "fisico"], ["Adestramento", "emocao"], ["Atualidades", "mente"], ["Atletismo", "fisico"],
   ["Crime", "fisico"], ["Disciplina", "emocao"], ["Enganação", "emocao"], ["Furtividade", "fisico"],
   ["Intimidação", "emocao"], ["Intuição", "emocao"], ["Investigação", "mente"], ["Luta", "fisico"],
-  ["Medicina", "mente"], ["Tecnologia", "mente"], ["Percepção", "mente"], ["Persuasão", "emocao"],
+  ["Medicina", "mente"], ["Metarlugia", "mente"],["Tecnologia", "mente"], ["Percepção", "mente"], ["Persuasão", "emocao"],
   ["Pontaria", "fisico"], ["Sobrevivência", "mente"], ["Vigor", "fisico"]
 ];
 
